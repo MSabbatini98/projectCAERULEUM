@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import { Button } from '@mui/material'
 import Image from 'next/image'
-import Link from 'next/link'
 import { TransitionLink } from "./utils/TransitionLink";
 
 import CoolTitle from './utils/coolTitle';
