@@ -1,4 +1,4 @@
-/*?HEADER*/
+/* HEADER DESKTOP v1*/
 .header {
   background-color: #DEF3FF;
   height: 115px;
@@ -13,8 +13,7 @@
   z-index: 100;
   margin: auto;
 
-
-  .logo_hp {
+  .logoHp {
     text-align: center;
     margin-top: 2px;
     img {
@@ -23,7 +22,7 @@
   }
 
   .logo {
-    margin: auto 50px auto 50px;
+    margin: auto 50px;
     width: 300px;
   }
 
@@ -33,7 +32,7 @@
     padding-left: 180px;
     text-align: center;
 
-    .single_flag {
+    .singleFlag {
       width: fit-content;
       display: inline-block;
       margin: 5px;
@@ -55,13 +54,13 @@
       }
     }
 
-    .single_flag:hover img {
+    .singleFlag:hover img {
       opacity: 1;
       transform: scale(1.2);
     }
   }
 
-  .single_language {
+  .singleLanguage {
     margin-top: auto;
     margin-bottom: auto;
     position: absolute;
@@ -84,19 +83,154 @@
     text-shadow: -1px 0px 0px #90ACFF, -2px 0px 0px #688DF1, -3px 0px 0px #456FDB, -4px 0px 0px var(--blue_3), -5px 0px 0px #243FA0, -7px 0px 0px #1C3A8D, -9px 0px 0px #1F368C, -12px 0px 3px black;
   }
 
-  .modes_hp, .single_mode {
+  .modesHp, .singleMode {
     width: 35%;
     margin-left: auto;
     position: relative;
-
   }
-  .single_mode img {
-      position: absolute;
-      top: 8px;
-      right: 49px;
-    }
 
+  .singleMode img {
+    position: absolute;
+    top: 8px;
+    right: 49px;
+  }
+
+  /* NEW: hidden on desktop */
+  .headerMobile {
+    display: none;
+  }
 }
+
 .header_hp {
   justify-content: space-between;
+}
+
+
+
+/* RESPONSIVE DESIGN
+   HEADER MOBILE 0-600px */
+@media (max-width: 600px) {
+  .header {
+    height: 80px;
+
+    // hide both desktop versions
+    > :not(.headerMobile) {
+      display: none;
+    }
+    .headerMobile {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0 12px;
+    }
+    
+    .langMenu,
+    .modeButton {
+      flex: 0 0 50px;
+    }
+    
+    .langMenu {
+      position: relative;
+    
+      > .iconButton img {
+        border: solid 3px var(--dark);
+      }
+    }
+    
+    .logoMobile {
+      flex: 1;
+      min-width: 0;
+    
+      img {
+        display: block;
+        width: 100%;
+        max-width: 200px;
+        min-width: 120px;
+        height: auto;
+        margin: 0 auto; 
+      }
+    }
+    
+    .modeButton {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .logoMobile img {
+      display: block;
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+    }
+
+    .iconButton {
+      padding: 0;
+      border: none;
+      border-radius: 100%;
+      background: none;
+      cursor: pointer;
+
+      img {
+        display: block;
+        border-radius: 100%;
+      }
+    }
+
+    .langMenu {
+      position: relative;
+      justify-self: start;
+
+      > .iconButton img {
+        border: solid 3px var(--dark);
+      }
+    }
+
+    .modeButton {
+      justify-self: end;
+    }
+
+    .langList {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 160px;
+      margin: 0;
+      padding: 8px;
+      list-style: none;
+      background: linear-gradient(135deg, #ffffff, #dbe6ff);
+      border: solid 2px #00113C;
+      border-radius: 16px;
+
+      // closed
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+
+      &.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 8px;
+        border: none;
+        border-radius: 10px;
+        background: none;
+        color: #00113C;
+        font: inherit;
+        cursor: pointer;
+
+        &:hover,
+        &[aria-pressed="true"] {
+          background-color: rgba(23, 73, 209, 0.15);
+        }
+      }
+    }
+  }
 }

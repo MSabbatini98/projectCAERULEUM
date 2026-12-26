@@ -15,7 +15,7 @@ export default function Header() {
     pathname === '/' ? (
         <div className="header">
               <div className="languages">
-                  <div className="single_flag">
+                  <div className="singleFlag">
                       <Image
                           className="active"
                           src="/media/header/flags/flag-italy.avif"
@@ -24,7 +24,7 @@ export default function Header() {
                           height={46}
                       />
                   </div>
-                  <div className="single_flag">
+                  <div className="singleFlag">
                       <Image
                           src="/media/header/flags/flag-germany.avif"
                           alt="German flag icon"
@@ -33,7 +33,7 @@ export default function Header() {
                       />
                   </div>
   
-                  <div className="single_flag">
+                  <div className="singleFlag">
                       <Image
                           src="/media/header/flags/flag-united-kingdom.avif"
                           alt="UK flag icon"
@@ -42,7 +42,7 @@ export default function Header() {
                       />
                   </div>
   
-                  <div className="single_flag">
+                  <div className="singleFlag">
                       <Image
                           src="/media/header/flags/flag-france.avif"
                           alt="France flag icon"
@@ -51,7 +51,7 @@ export default function Header() {
                       />
                   </div>
               </div>
-              <div className="logo_hp">
+              <div className="logoHp">
                   <Link href="/">
                       <Image
                           src="/media/LOGO.avif"
@@ -67,7 +67,7 @@ export default function Header() {
           </div>
   ) : (
         <div className="header ">
-              <div className="logo_hp">
+              <div className="logoHp">
                   <Link href="/">
                       <Image
                           src="/media/LOGO.avif"
