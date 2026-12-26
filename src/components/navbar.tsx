@@ -1,20 +1,30 @@
 'use client';
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from '@mui/material'
-import Image from 'next/image'
-import Link from 'next/link'
 import { TransitionLink } from "./utils/TransitionLink";
-
-import CoolTitle from './utils/coolTitle';
+import { usePathname } from 'next/navigation';
+import Image from 'next/image'
 import "./styles/navbar.scss"
 
+
 export default function Navbar() {
+
     const [toggleMenu, setToggleMenu] = useState(false)
+    const pathname = usePathname()
+
+    // close the menu every time the route changes
+    useEffect(() => {
+        setToggleMenu(false)
+    }, [pathname])
+
     return (
-        <section className={`${toggleMenu ? "mainNav mainNav_open" : "mainNav mainNav_close"} ` }> 
-            <nav className={`${toggleMenu ? "nav_open" : "nav_close"} ` }>
+        <section className={`${toggleMenu ? "mainNav mainNav_open" : "mainNav mainNav_close"}`}
+        onClick={(e) => {
+            if (e.target === e.currentTarget) setToggleMenu(false)   // click outside
+        }}> 
+            <nav className={toggleMenu ? "nav_open" : "nav_close"}>
                 <ul>
-                    <li className={`${toggleMenu ? "nav_open" : "nav_closed"} ` }  id='curriculum'>
+                    <li className={toggleMenu ? "nav_open" : "nav_close"} id='curriculum'>
                         <TransitionLink href="/curriculum">
                             <Button>
                                 <span>Curriculum</span> 
@@ -24,7 +34,7 @@ export default function Navbar() {
 
                     </li>
 
-                    <li className={`${toggleMenu ? "nav_open" : "nav_closed"} ` }  id='projects'>
+                    <li className={toggleMenu ? "nav_open" : "nav_close"}  id='projects'>
                         <TransitionLink href="/projects">  
                             <Button>
                                 <span>Progetti</span> 
@@ -33,7 +43,7 @@ export default function Navbar() {
                         </TransitionLink>
                     </li>
 
-                    <li className={`${toggleMenu ? "nav_open" : "nav_closed"} ` } id='about'>
+                    <li className={toggleMenu ? "nav_open" : "nav_close"}  id='about'>
                         <TransitionLink href="/about">  
                             <Button>
                                 <span>Su di me</span> 
