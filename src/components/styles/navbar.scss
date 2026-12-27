@@ -160,19 +160,19 @@ section.mainNav{
                     text-align:center;
                   } 
                 }
+                &:nth-child(3) {
+                margin-top: 60px;
+                }
             }
-            ul li:nth-child(3) {
-            margin-top: 60px;
+            h3.title{
+                display: none;
             }
         }
-    }
-.nav_closed h3.title{
-    display: none;
 }
 .mainNav_open {
     nav ul {
         li.nav_open {
-             margin: 0 15px;
+            margin: 0 15px;
 
             a {
                 height: 101px;
@@ -180,21 +180,23 @@ section.mainNav{
                 h3 {
                     width: 80%;
                     font-size: 55px;
-                    margin: 12px 0px 0px 5px;
+                    margin: 12px 0 0 5px;
                     text-transform: uppercase;
                 }
             }
+
             button span {
                 display: none;
             }
+
+            &:nth-child(3) {
+                margin-top: 30px;
+            }
+
+            &:nth-child(4) {
+                margin-bottom: 16px;
+            }
         }
-        
     }
-}
-.mainNav_open nav ul li.nav_open:nth-child(3) {
-    margin-top: 30px;
-}
-.mainNav_open nav ul li.nav_open:nth-child(4) {
-    margin-bottom: 16px;
 }
 
